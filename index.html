@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GlobalGate | גלישה דרך שרתי חוץ</title>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: #090d16; color: #f8fafc; display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 20px; }
+    .card { background: #111827; border: 1px solid #374151; border-radius: 20px; padding: 32px; max-width: 480px; width: 100%; text-align: center; box-shadow: 0 20px 40px rgba(0,0,0,0.5); }
+    .badge { display: inline-block; background: rgba(16,185,129,0.15); color: #34d399; padding: 5px 14px; border-radius: 999px; font-size: 0.85rem; font-weight: bold; margin-bottom: 14px; }
+    h1 { margin: 0 0 10px 0; font-size: 1.7rem; }
+    p { color: #9ca3af; font-size: 0.95rem; line-height: 1.5; margin-bottom: 22px; }
+    label { display: block; text-align: right; font-size: 0.9rem; color: #cbd5e1; margin-bottom: 6px; font-weight: 600; }
+    select, input { width: 100%; padding: 13px 15px; border-radius: 12px; border: 1px solid #374151; background: #1f2937; color: #fff; font-size: 1rem; margin-bottom: 16px; outline: none; }
+    select:focus, input:focus { border-color: #3b82f6; }
+    button { width: 100%; padding: 14px; border: none; border-radius: 12px; background: #2563eb; color: #fff; font-size: 1.05rem; font-weight: bold; cursor: pointer; transition: 0.2s; }
+    button:hover { background: #1d4ed8; }
+    .note { margin-top: 16px; font-size: 0.8rem; color: #6b7280; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <span class="badge">● שרתים פעילים ומוכנים</span>
+    <h1>🌐 גלישה דרך שרת מדינה</h1>
+    <p>בחר מדינה מהרשימה ופתח מיד את גוגל (או כל אתר אחר) דרך שרת חוץ ללא התקנה.</p>
+
+    <label for="country">בחר מדינת יעד:</label>
+    <select id="country">
+      <option value="https://hidester.com">🇺🇸 ארצות הברית (USA)</option>
+      <option value="https://hidester.com">🇩🇪 גרמניה / אירופה (EU)</option>
+      <option value="https://croxyproxy.com">🇬🇧 בריטניה (UK)</option>
+      <option value="https://blockaway.net">🇳🇱 הולנד (Netherlands)</option>
+      <option value="https://proxysite.com">🇨🇭 שווייץ (Switzerland)</option>
+      <option value="https://croxyproxy.rocks">🇨🇦 קנדה (Canada)</option>
+      <option value="https://youtubeunblocked.live">🇫🇷 צרפת (France)</option>
+      <option value="https://croxyproxy.net">🇯🇵 יפן (Japan)</option>
+    </select>
+
+    <label for="targetUrl">לאן לגלוש?</label>
+    <input type="text" id="targetUrl" value="https://google.com" dir="ltr">
+
+    <button type="button" id="goBtn">🚀 התחבר ופתח את האתר במדינה שבחרת</button>
+    <div class="note">מופעל ישירות בדפדפן • חינם וללא הרשמה</div>
+  </div>
+
+  <script>
+    document.getElementById("goBtn").onclick = function () {
+      var server = document.getElementById("country").value;
+      var url = document.getElementById("targetUrl").value.trim();
+      if (!url) url = "https://google.com";
+      if (url.indexOf("http") !== 0) url = "https://" + url;
+
+      if (server.indexOf("?u=") !== -1) {
+        window.open(server + encodeURIComponent(url), "_blank");
+      } else {
+        window.open(server, "_blank");
+      }
+    };
+  </script>
+</body>
+</html>
